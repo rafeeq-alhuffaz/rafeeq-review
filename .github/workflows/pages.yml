@@ -16,15 +16,15 @@ jobs:
         run: |
           mkdir site
           for p in 0 1 2 3; do head -c -1 parts/p$p.txt; done > site/index.html
-          for p in 0 1 2 3 4 5; do head -c -1 parts/d$p.txt; done > site/data.js
-          cat parts/d6.txt >> site/data.js
+          for p in 0 1 2 3 4 5 6; do head -c -1 parts/d$p.txt; done > site/data.js
+          cat parts/d7.txt >> site/data.js
           base64 -d icons/i192.b64 > site/icon-192.png
           base64 -d icons/i512.b64 > site/icon-512.png
           base64 -d icons/apple.b64 > site/apple-touch-icon.png
           base64 -d icons/fav.b64 > site/favicon.ico
           cp sw.js manifest.webmanifest icon.svg site/
-          echo "cbf73c9bbefce00ae2e31818b550fe29000befb5840181db398fd5ecdf810f79  site/index.html" | sha256sum -c
-          echo "c4a3a6660526ef0e9573e7af4ed1da2b0a0bbe3a0c8ca92a0fb6c7cd8fe91893  site/data.js" | sha256sum -c
+          echo "f420512f00cad6f11f8677810c04f2d7472fbfe235ff165ada02fecce77be04e  site/index.html" | sha256sum -c
+          echo "8695f8a9793fbbe4474c30dd7e8f95aba8bbf5af3b2daee40de174d3f189f17c  site/data.js" | sha256sum -c
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
