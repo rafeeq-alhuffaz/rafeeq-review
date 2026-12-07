@@ -25,3 +25,4 @@ self.addEventListener('fetch',e=>{
 // build: one answer box per required item (preview)
 // build: grade against full surah pool (preview)
 // build: no repeated surah+type question (preview)
+// build: session-only questions, end review screen (preview)
