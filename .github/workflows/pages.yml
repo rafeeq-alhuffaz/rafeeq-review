@@ -23,7 +23,7 @@ jobs:
           base64 -d icons/apple.b64 > site/apple-touch-icon.png
           base64 -d icons/fav.b64 > site/favicon.ico
           cp sw.js manifest.webmanifest icon.svg site/
-          echo "7ec969212b85ba2340bdbd2ab380b3571a5bdd7d9dc14b8da0cb015346347912  site/index.html" | sha256sum -c
+          echo "96abc557bf5780fd4a389f84536da23ddb3cae9e1ba83364dc5d5154139ec807  site/index.html" | sha256sum -c
           echo "6ae69e0205eacbddead67d34c3bff385ea3f8461d89fae5aced39c9df3d42d24  site/data.js" | sha256sum -c
       - uses: actions/upload-pages-artifact@v3
         with:
