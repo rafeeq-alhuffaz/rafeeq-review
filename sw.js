@@ -23,3 +23,4 @@ self.addEventListener('fetch',e=>{
 // build: quiz answer field + dictation (preview)
 // build: per-item answer review (preview)
 // build: one answer box per required item (preview)
+// build: grade against full surah pool (preview)
