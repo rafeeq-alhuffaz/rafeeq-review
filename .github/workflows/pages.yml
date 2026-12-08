@@ -15,7 +15,7 @@ jobs:
       - name: assemble
         run: |
           mkdir site
-          for p in 0 1 2 3 4; do head -c -1 parts/p$p.txt; done > site/index.html
+          for p in 0 1 2 3; do head -c -1 parts/p$p.txt; done > site/index.html
           for p in 0 1 2 3 4 5 6; do head -c -1 parts/d$p.txt; done > site/data.js
           cat parts/d7.txt >> site/data.js
           base64 -d icons/i192.b64 > site/icon-192.png
