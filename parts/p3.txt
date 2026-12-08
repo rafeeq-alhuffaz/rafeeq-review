@@ -620,6 +620,10 @@ textarea.ra-in { min-height: 108px; line-height: 1.85; resize: vertical; }
 .ra-ok { background: #e8f5e9; border: 2px solid #2e7d32; color: #1b5e20; border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 700; line-height: 1.8; margin: 0 0 12px; }
 .ra-err { background: #ffebee; border: 2px solid #c62828; color: #8e1b1b; border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.8; margin: 0 0 12px; }
 .ra-hint { font-size: 13px; color: #6b5a35; line-height: 1.7; margin: 8px 0 0; }
+.ra-lead { margin: 0 0 14px; padding: 12px 14px; background: #f7f0dc; border: 1px solid #d9c48e; border-radius: 12px; font-size: 15.5px; line-height: 2; color: #173f33; }
+.ra-h { font-family: "Amiri Quran", serif; font-size: 18px; line-height: 1.9; color: #1f6b54; margin: 4px 0 10px; }
+.ra-p2 { margin: 0 0 12px; font-size: 15px; line-height: 1.95; color: #173f33; }
+.ra-dua { margin: 16px 0 6px; padding: 12px 10px; border-top: 1px dashed #d9c48e; border-bottom: 1px dashed #d9c48e; font-size: 15px; line-height: 2; color: #7a1f2e; text-align: center; }
 
 </style>
 <script id="ra-js">
@@ -631,14 +635,19 @@ const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — �
 
 (function () {
   var ABOUT_TITLE = 'عن تطبيق «رفيق الحفاظ»';
-  var ABOUT_POINTS = [
-    ['المنفردات', 'عرض الألفاظ والعبارات التي انفردت بها كل آية عن نظائرها في القرآن، مع تظليل موضع الاختلاف وتوضيحه.'],
-    ['الخصائص', 'تجميع العبارات المتكررة داخل السورة الواحدة لربط مواضعها ببعضها.'],
-    ['المتشابهات التدرجية', 'عرض الآيات المتشابهة من بداية المصحف وحتى الربع الحالي فقط (دون السور اللاحقة).'],
-    ['طرق المراجعة', 'إمكانية المراجعة بالربع الواحد، أو بالجزء، أو بالسورة كاملة، مع ميزة عرض أول ثلاث كلمات من كل ربع.'],
-    ['اختبر نفسك', 'نظام أسئلة عشوائية من السور والأرباع التي تختارها، يتيح إظهار الإجابة بعد التسميع، وتقييم نفسك، وإعادة الأسئلة التي أخطأت فيها.'],
-    ['العمل بدون إنترنت', 'يعمل التطبيق دون اتصال بالشبكة بعد فتحه للمرة الأولى.']
-  ];
+  var ABOUT = {
+    lead: 'رفيقك الرقمي لتثبيت حفظ القرآن الكريم وضبط الألفاظ المتشابهة بمنهجية تدرجية واضحة وميسرة.',
+    why: 'لماذا صُمم هذا التطبيق؟',
+    intro: 'يواجه الحافظ أثناء المراجعة تحدي تشابه الألفاظ وتداخل الآيات، أو التشتت بسبب الاطلاع على متشابهات في سور لم يحفظها بعد. لذلك يجمع «رفيق الحفاظ» أهم مواضع الضبط في كل ربع من أرباع القرآن الكريم، ويرتبها لك خطوة بخطوة:',
+    points: [
+      ['المنفردات', 'يبرز لك الكلمات والعبارات التي انفردت بها السورة عن نظائرها في القرآن، مع تلوين موضع الاختلاف وتوضيحه.'],
+      ['الخصائص', 'يجمع لك الألفاظ والعبارات التي تكررت داخل السورة الواحدة لربط مواضعها بسهولة.'],
+      ['المتشابهات التدرجية', 'يعرض لك الآيات المتشابهة من بداية المصحف وحتى الربع الذي وصلت إليه فقط، دون إقحام سور لاحقة لم تُحفظ بعد.'],
+      ['اختبر نفسك', 'أداة تسميع ذاتي ذكية تطرح عليك أسئلة عشوائية من السور والأرباع التي تختارها، وتتيح لك تقييم إجابتك ومراجعة المواضع التي تحتاج إلى تثبيت.'],
+      ['مراجعة مرنة بدون إنترنت', 'يمكنك المراجعة بالربع الواحد أو بالجزء أو بالسورة كاملة، مع ميزة العمل دون اتصال بالإنترنت بعد التحميل الأول.']
+    ],
+    dua: 'نسأل الله أن يجعله عوناً لكل حافظ لكتابه الكريم، وأن ينفع به.'
+  };
   var FB_TITLE = 'ساعدنا في تطوير التطبيق';
   var FB_TYPES = ['تصحيح خطأ', 'موضع ناقص', 'اقتراح تطوير'];
   var OK_MSG = 'جزاك الله خيراً، تم إرسال ملاحظتك بنجاح!';
@@ -696,12 +705,16 @@ const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — �
 
   /* ---------- عن التطبيق ---------- */
   function aboutBody(bd) {
-    for (var i = 0; i < ABOUT_POINTS.length; i++) {
+    bd.appendChild(el('p', 'ra-lead', ABOUT.lead));
+    bd.appendChild(el('div', 'ra-h', ABOUT.why));
+    bd.appendChild(el('p', 'ra-p2', ABOUT.intro));
+    for (var i = 0; i < ABOUT.points.length; i++) {
       var p = el('div', 'ra-p');
-      p.appendChild(el('b', null, ABOUT_POINTS[i][0] + ':'));
-      p.appendChild(document.createTextNode(' ' + ABOUT_POINTS[i][1]));
+      p.appendChild(el('b', null, ABOUT.points[i][0] + ':'));
+      p.appendChild(document.createTextNode(' ' + ABOUT.points[i][1]));
       bd.appendChild(p);
     }
+    bd.appendChild(el('p', 'ra-dua', ABOUT.dua));
     var c = el('button', 'ra-close', 'إغلاق');
     c.type = 'button'; c.onclick = closeModal;
     bd.appendChild(c);
