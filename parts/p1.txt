@@ -124,7 +124,10 @@ qHXdiV1ZU4qZAi+krvQszHsg1a2XSs0E0GRc0ukEMifMXve9GjMc5TWQ+h+jqsMQdnngp6ilQo9G4EQt
 #raf-splash img { width: 104px; height: 104px; display: block; border-radius: 24px; }
 #raf-splash .raf-splash-name { font-family: "Amiri Quran", serif; font-size: 27px; font-weight: 700; color: #1f6b54; line-height: 1.6; }
 #raf-splash .raf-splash-sub { font-size: 13px; color: #6b5a35; }
-</style></head><body><div id="root"></div><div id="raf-splash"><img src="icon.svg" alt=""><div class="raf-splash-name">رفيق الحفاظ</div><div class="raf-splash-sub">جارٍ التحميل…</div></div><script>window.__rafSplashT=Date.now();</script><style>/* ===== home buttons ===== */
+#raf-splash .raf-splash-name, #raf-splash .raf-splash-sub { animation: rafSplashIn .3s ease both; }
+@keyframes rafSplashIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+</style></head><body><div id="root"></div><div id="raf-splash"><img src="icon.svg" alt=""><div class="raf-splash-name">رفيق الحفاظ</div><div class="raf-splash-sub">جارٍ التحميل…</div></div><script>(function(){try{var s=document.getElementById("raf-splash");var done=false;try{done=sessionStorage.getItem("raf-splash-done")==="1";}catch(e){}
+if(done){window.__rafSplashSkip=true;if(s&&s.parentNode)s.parentNode.removeChild(s);}else{window.__rafSplashT=Date.now();}}catch(e){}})();</script><style>/* ===== home buttons ===== */
 .raf-homebtns { display: flex; gap: 10px; margin: 14px 0 6px; }
 .raf-homebtns .raf-quizbtn { flex: 1 1 auto; margin: 0; }
 
