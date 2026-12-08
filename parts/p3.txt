@@ -550,14 +550,16 @@ react/cjs/react-jsx-runtime.production.js:
   position: fixed; top: 0; left: 0; right: 0; z-index: 9998;
   height: calc(var(--ra-bar) + env(safe-area-inset-top, 0px));
   padding-top: env(safe-area-inset-top, 0px);
-  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding-inline: 6px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap;
   background: #f4ead2; border-bottom: 2px solid #b8923a;
   box-shadow: 0 2px 6px #00000014; box-sizing: border-box;
   padding-inline: max(8px, env(safe-area-inset-right), env(safe-area-inset-left));
 }
 .ra-pillbtn {
-  cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1;
-  padding: 7px 16px; min-height: 30px; border-radius: 999px;
+  cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1;
+  padding: 7px 11px; min-height: 30px; border-radius: 999px; white-space: nowrap;
+  flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
   border: 1.5px solid #b8923a; background: #fffdf8; color: #1f6b54;
   box-shadow: 0 1px 2px #4a3f261a;
 }
@@ -567,6 +569,18 @@ react/cjs/react-jsx-runtime.production.js:
 .raf-root { padding-top: calc(var(--ra-bar) + env(safe-area-inset-top, 0px)) !important; }
 .raf-fixedbar { top: calc(var(--ra-bar) + env(safe-area-inset-top, 0px)) !important; }
 
+.ra-share-txt {
+  margin: 0 0 12px; font-size: 14px; line-height: 1.9; color: #173f33;
+  background: #f8f2e2; border: 1px dashed #d9c48e; border-radius: 12px; padding: 10px 12px;
+  word-break: break-word;
+}
+.ra-share-btn {
+  display: block; width: 100%; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700;
+  min-height: 44px; border-radius: 12px; border: 2px solid #b8923a; background: #fffdf8; color: #1f6b54;
+  margin: 0 0 10px; padding: 8px 12px;
+}
+.ra-share-btn:active { background: #f6edd7; }
+.ra-share-ok { color: #1f6b54; font-weight: 700; font-size: 14px; margin: 2px 0 10px; }
 .ra-ov {
   position: fixed; inset: 0; z-index: 100000; display: flex; align-items: flex-start; justify-content: center;
   padding: 12px; overflow-y: auto; -webkit-overflow-scrolling: touch;
@@ -631,7 +645,9 @@ textarea.ra-in { min-height: 108px; line-height: 1.85; resize: vertical; }
 const FEEDBACK_ENDPOINT = "https://api.web3forms.com/submit"; /* Web3Forms — أو Formspree: https://formspree.io/f/xxxxxxx */
 const WEB3FORMS_ACCESS_KEY = "8cbe210c-ecf0-4a25-9556-f54f64f109e0"; /* مفتاح Web3Forms (يُترك فارغًا مع Formspree) */
 const FALLBACK_EMAIL = "motshabehat.w5sa2es@gmail.com"; /* بريد مشروع المتشابهات */
-const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — يُترك كما هو حتى يصل المعرّف الحقيقي */
+const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+const APP_SHARE_URL = "https://rafeeq-alhuffaz.github.io/"; /* رابط التطبيق الرسمي للمشاركة */
+const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وضبط القرآن الكريم (المنفردات، الخصائص، المتشابهات التدرجية، واختبر نفسك) — يعمل بدون إنترنت:"; /* معرّف Google Analytics 4 — يُترك كما هو حتى يصل المعرّف الحقيقي */
 
 (function () {
   var ABOUT_TITLE = 'عن تطبيق «رفيق الحفاظ»';
@@ -643,8 +659,9 @@ const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — �
       ['المنفردات', 'يبرز لك الكلمات والعبارات التي انفردت بها السورة عن نظائرها في القرآن، مع تلوين موضع الاختلاف وتوضيحه.'],
       ['الخصائص', 'يجمع لك الألفاظ والعبارات التي تكررت داخل السورة الواحدة لربط مواضعها بسهولة.'],
       ['المتشابهات التدرجية', 'يعرض لك الآيات المتشابهة من بداية المصحف وحتى الربع الذي وصلت إليه فقط، دون إقحام سور لاحقة لم تُحفظ بعد.'],
+      ['طرق المراجعة', 'إمكانية المراجعة بالربع الواحد، أو بالجزء، أو بالسورة كاملة.'],
       ['اختبر نفسك', 'أداة تسميع ذاتي تطرح عليك أسئلة عشوائية من السور والأرباع التي تختارها، وتتيح لك تقييم إجابتك، وإعادة الأسئلة التي أخطأت فيها، ومراجعة المواضع التي تحتاج إلى تثبيت.'],
-      ['مراجعة مرنة بدون إنترنت', 'يمكنك المراجعة بالربع الواحد أو بالجزء أو بالسورة كاملة، مع ميزة العمل دون اتصال بالإنترنت بعد التحميل الأول.']
+      ['العمل بدون إنترنت', 'يعمل التطبيق دون اتصال بالشبكة بعد فتحه للمرة الأولى.']
     ],
     dua: 'نسأل الله أن يجعله عوناً لكل حافظ لكتابه الكريم، وأن ينفع به.'
   };
@@ -662,8 +679,10 @@ const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — �
   /* ---------- الشريط العلوي ---------- */
   var bar = el('div', 'ra-bar');
   var bAbout = el('button', 'ra-pillbtn', 'عن التطبيق'); bAbout.type = 'button';
+  var bShare = el('button', 'ra-pillbtn', 'شارك التطبيق'); bShare.type = 'button';
   var bHelp = el('button', 'ra-pillbtn', 'ساعدنا'); bHelp.type = 'button';
   bar.appendChild(bAbout);
+  bar.appendChild(bShare);
   bar.appendChild(bHelp);
   document.body.appendChild(bar);
 
@@ -889,6 +908,78 @@ const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — �
       else if (!on && quizDone) { quizDone = false; }
     }).observe(document.body, { childList: true, subtree: true });
   }
+
+  /* ---------- شارك التطبيق ---------- */
+  var SHARE_TITLE = 'شارك التطبيق';
+  function shareLinks() {
+    var u = encodeURIComponent(APP_SHARE_URL);
+    var t = encodeURIComponent(APP_SHARE_TEXT + '\n' + APP_SHARE_URL);
+    return {
+      fb: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+      wa: 'https://wa.me/?text=' + t
+    };
+  }
+  function copyFallback(txt) {
+    return new Promise(function (res, rej) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej(new Error('copy failed'));
+      } catch (e) { rej(e); }
+    });
+  }
+  function copyShareText() {
+    var txt = APP_SHARE_TEXT + '\n' + APP_SHARE_URL;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).catch(function () { return copyFallback(txt); });
+    }
+    return copyFallback(txt);
+  }
+  function shareBody(bd) {
+    bd.appendChild(el('div', 'ra-share-txt', APP_SHARE_TEXT + ' ' + APP_SHARE_URL));
+    var L = shareLinks();
+    var fb = el('button', 'ra-share-btn', 'مشاركة على فيسبوك'); fb.type = 'button';
+    fb.onclick = function () { gaEvent('share_facebook'); window.open(L.fb, '_blank', 'noopener'); };
+    var wa = el('button', 'ra-share-btn', 'مشاركة على واتساب'); wa.type = 'button';
+    wa.onclick = function () { gaEvent('share_whatsapp'); window.open(L.wa, '_blank', 'noopener'); };
+    var okBox = el('div', 'ra-share-ok', ''); okBox.hidden = true;
+    var cp = el('button', 'ra-share-btn', 'نسخ الرابط والوصف'); cp.type = 'button';
+    cp.onclick = function () {
+      copyShareText().then(function () {
+        okBox.textContent = 'تم نسخ رابط التطبيق بنجاح';
+        okBox.hidden = false;
+        gaEvent('share_copy');
+      }).catch(function () {
+        okBox.textContent = 'تعذر النسخ تلقائياً؛ يمكنك تحديد النص ونسخه يدوياً.';
+        okBox.hidden = false;
+      });
+    };
+    bd.appendChild(fb);
+    bd.appendChild(wa);
+    bd.appendChild(cp);
+    bd.appendChild(okBox);
+    var c = el('button', 'ra-close', 'إغلاق');
+    c.type = 'button'; c.onclick = closeModal;
+    bd.appendChild(c);
+  }
+  bShare.onclick = function () {
+    var payload = { title: 'رفيق الحفاظ', text: APP_SHARE_TEXT, url: APP_SHARE_URL };
+    if (navigator.share) {
+      try {
+        navigator.share(payload).then(function () { gaEvent('share_native'); }).catch(function () {
+          openModal(SHARE_TITLE, shareBody);
+        });
+        return;
+      } catch (e) {}
+    }
+    openModal(SHARE_TITLE, shareBody);
+  };
 
   bAbout.onclick = function () { openModal(ABOUT_TITLE, aboutBody); };
   bHelp.onclick = function () { openModal(FB_TITLE, feedbackBody); };
