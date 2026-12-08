@@ -624,8 +624,8 @@ textarea.ra-in { min-height: 108px; line-height: 1.85; resize: vertical; }
 </style>
 <script id="ra-js">
 /* ===== إعدادات إرسال الملاحظات («ساعدنا») — عدّل القيم هنا فقط ===== */
-const FEEDBACK_ENDPOINT = ""; /* رابط الإرسال، مثال Web3Forms: https://api.web3forms.com/submit — أو Formspree: https://formspree.io/f/xxxxxxx */
-const WEB3FORMS_ACCESS_KEY = ""; /* مفتاح Web3Forms المجاني (يُترك فارغًا مع Formspree) */
+const FEEDBACK_ENDPOINT = "https://api.web3forms.com/submit"; /* Web3Forms — أو Formspree: https://formspree.io/f/xxxxxxx */
+const WEB3FORMS_ACCESS_KEY = "8cbe210c-ecf0-4a25-9556-f54f64f109e0"; /* مفتاح Web3Forms (يُترك فارغًا مع Formspree) */
 const FALLBACK_EMAIL = "motshabehat.w5sa2es@gmail.com"; /* بريد مشروع المتشابهات */
 const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — يُترك كما هو حتى يصل المعرّف الحقيقي */
 
@@ -801,14 +801,14 @@ const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; /* معرّف Google Analytics 4 — �
       }
       send.disabled = true;
       send.textContent = 'جاري الإرسال...';
-      var payload = {
-        subject: m.subject,
-        from_name: 'تطبيق رفيق الحفاظ',
-        type: state.type,
-        place: m.place,
-        message: m.message
-      };
+      var payload = {};
       if (WEB3FORMS_ACCESS_KEY) payload.access_key = WEB3FORMS_ACCESS_KEY;
+      payload.subject = m.subject;
+      payload.from_name = 'تطبيق رفيق الحفاظ';
+      payload.botcheck = false;
+      payload.type = state.type;
+      payload.place = m.place;
+      payload.message = m.message;
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
