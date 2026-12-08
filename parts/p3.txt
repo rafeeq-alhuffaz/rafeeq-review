@@ -84,7 +84,7 @@ react/cjs/react-jsx-runtime.production.js:
   var S = {
     type: 'mun', nq: 5, items: 3,
     surahs: {}, range: 'all', from: 1, to: MAXQ,
-    screen: 'setup', qs: [], i: 0, res: [], shown: false, ans: {}, vd: {}, focus: 0
+    screen: 'setup', qs: [], i: 0, res: [], shown: false, ans: {}, vd: {}, focus: 0, hint: false
   };
   SURAHS.forEach(function (s) { S.surahs[s.key] = true; });
 
@@ -122,7 +122,7 @@ react/cjs/react-jsx-runtime.production.js:
       qSel(s).forEach(function (q) {
         (q.munfaridat || []).forEach(function (it) { mun.push({ s: s, it: it }); });
         (q.khasais || []).forEach(function (it) { kha.push({ s: s, it: it }); });
-        (q.mutashabihat || []).forEach(function (it) { if (it && it.verses && it.verses.length) mut.push({ s: s, it: it }); });
+        (q.mutashabihat || []).forEach(function (it) { if (it && it.verses && it.verses.length) mut.push({ s: s, it: it, q: q }); });
       });
     });
     return { mun: mun, kha: kha, mut: mut };
@@ -172,8 +172,11 @@ react/cjs/react-jsx-runtime.production.js:
     if (ordered.length) use = ordered;
     var title = String(x.it.title || '');
     var phrase = /﴿/.test(title) ? title : '﴿' + title + '﴾';
+    var qn = (x.q && typeof x.q.n !== 'undefined') ? x.q.n : null;
+    var qstart = (qn !== null && D.quarter_starts && D.quarter_starts[String(qn)]) ? String(D.quarter_starts[String(qn)]) : '';
     return {
       type: 'mut', gkey: 'mut:' + title, key: 'mut:' + title,
+      qn: qn, qstart: qstart, sname: use.join('، '),
       text: 'اذكر مواضع المتشابهة ' + phrase + ' في ' + surahPhrase(use),
       items: x.it.verses.map(function (v) { return { v: v.v, h: v.h, a: v.a, s: v.s ? strip(v.s) : x.s.name, note: v.note }; }),
       pool: x.it.verses.map(function (v) { return v.v || v.h || ''; })
@@ -259,6 +262,12 @@ react/cjs/react-jsx-runtime.production.js:
       '</div></div>';
   }
 
+  function hintHTML(q) {
+    return '<div class="rq2-hint" role="note">' +
+      '<div class="rq2-hint-row"><span class="rq2-hint-k">اسم السورة</span><span class="rq2-hint-v">' + esc(q.sname || '') + '</span></div>' +
+      '<div class="rq2-hint-row"><span class="rq2-hint-k">بداية الربع</span></div>' +
+      '<div class="rq2-hint-verse">\uFD3F' + esc(q.qstart || '') + '\uFD3E</div></div>';
+  }
   function quizHTML() {
     var q = S.qs[S.i];
     var pct = Math.round((S.i / S.qs.length) * 100);
@@ -275,8 +284,11 @@ react/cjs/react-jsx-runtime.production.js:
       (S.i + 1 < S.qs.length ? 'السؤال التالي' : 'عرض النتيجة') + '</button></div>';
     return '<div class="rq2-wrap">' +
       '<div class="rq2-prog"><div class="rq2-progtxt">سؤال ' + num(S.i + 1) + ' من ' + num(S.qs.length) + '</div><div class="rq2-bar"><i style="width:' + pct + '%"></i></div></div>' +
-      '<div class="rq2-card"><span class="rq2-qtype">' + typeLabel(q.type) + '</span>' +
-      '<div class="rq2-q">' + esc(q.text) + '</div>' + ansBox + nextBtn + '</div></div>';
+      '<div class="rq2-card"><div class="rq2-qhead"><span class="rq2-qtype">' + typeLabel(q.type) + '</span>' +
+      (q.qstart ? '<button type="button" class="rq2-hintbtn" data-act="hint" aria-expanded="' + (S.hint ? 'true' : 'false') + '">مساعدة</button>' : '') +
+      '</div>' +
+      '<div class="rq2-q">' + esc(q.text) + '</div>' +
+      (q.qstart && S.hint ? hintHTML(q) : '') + ansBox + nextBtn + '</div></div>';
   }
 
   function resultsHTML() {
@@ -444,7 +456,7 @@ react/cjs/react-jsx-runtime.production.js:
 
   function start(list) {
     stopRec();
-    S.qs = list; S.i = 0; S.res = []; S.shown = false; S.focus = 0; S.screen = 'quiz'; render();
+    S.qs = list; S.i = 0; S.res = []; S.shown = false; S.focus = 0; S.hint = false; S.screen = 'quiz'; render();
   }
 
   root = null;
@@ -480,6 +492,7 @@ react/cjs/react-jsx-runtime.production.js:
     if (act === 'range') { S.range = el.getAttribute('data-id'); render(); return; }
     if (act === 'start') { var list = buildSession(); if (list.length) start(list); return; }
     if (act === 'dict') { toggleDict(el); return; }
+    if (act === 'hint') { S.hint = !S.hint; render(); return; }
     if (act === 'next') {
       stopRec();
       var qq = S.qs[S.i];
@@ -488,7 +501,7 @@ react/cjs/react-jsx-runtime.production.js:
         S.vd[qq.key] = S1(S.ans[qq.key], expectedFor(qq));
         S.res[S.i] = mastered(qq) ? 'ok' : 'rev';
       }
-      if (S.i + 1 < S.qs.length) { S.i++; S.focus = 0; render(); }
+      if (S.i + 1 < S.qs.length) { S.i++; S.focus = 0; S.hint = false; render(); }
       else { S.screen = 'results'; render(); }
       return;
     }
@@ -569,6 +582,21 @@ react/cjs/react-jsx-runtime.production.js:
 .raf-root { padding-top: calc(var(--ra-bar) + env(safe-area-inset-top, 0px)) !important; }
 .raf-fixedbar { top: calc(var(--ra-bar) + env(safe-area-inset-top, 0px)) !important; }
 
+.rq2-qhead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.rq2-qhead .rq2-qtype { margin-bottom: 0; }
+.rq2-hintbtn {
+  cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 700; min-height: 32px;
+  padding: 4px 12px; border-radius: 10px; border: 1.5px solid #b8923a; background: #fffdf8;
+  color: #1f6b54; margin-inline-start: auto;
+}
+.rq2-hintbtn:active { background: #f6edd7; }
+.rq2-hint {
+  margin: 10px 0 12px; padding: 10px 12px; border: 1px dashed #d9c48e; border-radius: 12px; background: #f8f2e2;
+}
+.rq2-hint-row { display: flex; gap: 8px; align-items: baseline; font-size: 14px; color: #173f33; margin-bottom: 4px; }
+.rq2-hint-k { font-weight: 700; color: #1f6b54; }
+.rq2-hint-v { color: #173f33; }
+.rq2-hint-verse { font-family: "Amiri Quran", serif; font-size: 19px; line-height: 1.9; color: #173f33; text-align: center; margin-top: 2px; }
 .ra-share-txt {
   margin: 0 0 12px; font-size: 14px; line-height: 1.9; color: #173f33;
   background: #f8f2e2; border: 1px dashed #d9c48e; border-radius: 12px; padding: 10px 12px;
@@ -659,7 +687,7 @@ const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وض
       ['المنفردات', 'يبرز لك الكلمات والعبارات التي انفردت بها السورة عن نظائرها في القرآن، مع تلوين موضع الاختلاف وتوضيحه.'],
       ['الخصائص', 'يجمع لك الألفاظ والعبارات التي تكررت داخل السورة الواحدة لربط مواضعها بسهولة.'],
       ['المتشابهات التدرجية', 'يعرض لك الآيات المتشابهة من بداية المصحف وحتى الربع الذي وصلت إليه فقط، دون إقحام سور لاحقة لم تُحفظ بعد.'],
-      ['طرق المراجعة', 'إمكانية المراجعة بالربع الواحد، أو بالجزء، أو بالسورة كاملة.'],
+      ['طرق المراجعة', 'إمكانية المراجعة بالربع الواحد، أو بالجزء، أو بالسورة كاملة، مع ميزة عرض أول ثلاث كلمات من كل ربع.'],
       ['اختبر نفسك', 'أداة تسميع ذاتي تطرح عليك أسئلة عشوائية من السور والأرباع التي تختارها، وتتيح لك تقييم إجابتك، وإعادة الأسئلة التي أخطأت فيها، ومراجعة المواضع التي تحتاج إلى تثبيت.'],
       ['العمل بدون إنترنت', 'يعمل التطبيق دون اتصال بالشبكة بعد فتحه للمرة الأولى.']
     ],
