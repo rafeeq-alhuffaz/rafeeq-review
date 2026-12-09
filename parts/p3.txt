@@ -1078,11 +1078,11 @@ const APP_SHARE_TEXT = "تطبيق «رفيق الحفاظ» لمراجعة وض
 
 </script>
 <style>/* ===== تاب «بقية المواضع المتاحة» ===== */
-.raf-later{margin-top:12px;padding-top:10px;border-top:1px dashed #cfae63}
-.raf-later-btn{display:block;width:100%;cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.6;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid #cfae63;background:#f6ecd6;color:#1f6b54;transition:background .15s ease}
+.raf-later{margin-top:12px;padding-top:10px;border-top:1px dashed #e3d3ab;text-align:center}
+.raf-later-btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;font-size:14px;line-height:1.5;font-weight:700;padding:5px 16px;border-radius:999px;border:1.5px solid #cfae63;background:#f6ecd6;color:#1f6b54;transition:background .15s ease}
 .raf-later-btn:hover{background:#efe2c4}
 .raf-later-btn:focus-visible{outline:2px solid #b8923a;outline-offset:2px}
-.raf-later-body{margin-top:8px;padding:8px 12px;border-radius:14px;background:#fffdf8;border:1px solid #e3d3ab;animation:rafLaterIn .18s ease-out}
+.raf-later-body{margin-top:10px;padding:8px 12px;border-radius:14px;background:#fffdf8;border:1px solid #e3d3ab;text-align:right;animation:rafLaterIn .18s ease-out}
 .raf-later-item{padding:8px 0;border-bottom:1px dotted #e3d3ab}
 .raf-later-item:last-child{border-bottom:0}
 .raf-later-item .raf-verse{font-size:15.5px;line-height:1.95}
