@@ -16,8 +16,7 @@ jobs:
         run: |
           mkdir site
           for p in 0 1 2 3; do head -c -1 parts/p$p.txt; done > site/index.html
-          for p in 0 1 2 3 4 5 6; do head -c -1 parts/d$p.txt; done > site/data.js
-          cat parts/d7.txt >> site/data.js
+          for p in 0 1 2 3 4 5 6 7 8 9; do head -c -1 parts/d$p.txt; done > site/data.js
           base64 -d icons/i192.b64 > site/icon-192.png
           base64 -d icons/i512.b64 > site/icon-512.png
           base64 -d icons/apple.b64 > site/apple-touch-icon.png
